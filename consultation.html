@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Consultation - The Style Bureau</title>
+    <meta name="description" content="Choose your personalized styling service and book a consultation with The Style Bureau.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Service Selector Specific Styles */
+        .selector-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10rem 3rem 6rem;
+            min-height: 100vh;
+        }
+
+        .selector-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .selector-header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .selector-header .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #666;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Service Cards Grid */
+        .services-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-selector-card {
+            background: white;
+            border: 2px solid rgba(0,0,0,0.06);
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+        }
+
+        .service-selector-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-selector-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-selector-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201,169,97,0.05), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-selector-card:hover::after {
+            left: 100%;
+        }
+
+        .service-selector-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-selector-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .service-selector-card:hover h3 {
+            color: var(--gold);
+        }
+
+        .service-tag {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--gold);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .service-selector-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .service-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .service-detail-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+        }
+
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+
+        .service-selector-card:hover .service-cta {
+            gap: 1rem;
+        }
+
+        .service-cta::after {
+            content: '→';
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .service-selector-card:hover .service-cta::after {
+            transform: translateX(5px);
+        }
+
+        /* Featured Badge */
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: white;
+            padding: 0.4rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(201,169,97,0.3);
+        }
+
+        /* Help Section */
+        .help-section {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #f8f6f3 0%, #ebe8e3 100%);
+            border-radius: 4px;
+        }
+
+        .help-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .help-section p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .help-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .selector-container {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .services-selector-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-selector-card {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The <span class="glitch glitch-logo" data-text="Style">Style</span> Bureau</a>
+        <nav>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#process">Process</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SERVICE SELECTOR -->
+    <div class="selector-container">
+        <div class="selector-header">
+            <h1>Choose Your <span class="gold">Styling Service</span></h1>
+            <p class="subtitle">Select the service that best fits your needs. Each consultation is tailored to provide you with personalized recommendations and expert guidance.</p>
+        </div>
+
+        <div class="services-selector-grid">
+            <!-- BRIDAL CONSULTATION -->
+            <a href="bridal-form.html" class="service-selector-card">
+                <span class="featured-badge">Most Popular</span>
+                <span class="service-icon">💍</span>
+                <h3>Bridal Consultation</h3>
+                <span class="service-tag">Comprehensive</span>
+                <p>Complete wedding styling for bride and groom. From engagement to reception, we curate every look with cultural sensitivity and personal flair.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>15-20 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Detailed questionnaire</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Bridal Form</span>
+            </a>
+
+            <!-- VIRTUAL STYLING -->
+            <a href="virtual-form.html" class="service-selector-card">
+                <span class="service-icon">💻</span>
+                <h3>Virtual Styling</h3>
+                <span class="service-tag">Remote</span>
+                <p>Get personalized styling guidance from anywhere in the world. Perfect for busy professionals or international clients seeking expert advice.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>8-10 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span>Video consultation</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Virtual Form</span>
+            </a>
+
+            <!-- PERSONAL SHOPPING -->
+            <a href="shopping-form.html" class="service-selector-card">
+                <span class="service-icon">🛍️</span>
+                <h3>Personal Shopping</h3>
+                <span class="service-tag">Curated</span>
+                <p>Let us shop for you. Share your preferences and we'll curate a personalized selection from the best boutiques and designers.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>5-7 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span>Quick preferences</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Shopping Form</span>
+            </a>
+
+            <!-- OCCASION STYLING -->
+            <a href="occasion-form.html" class="service-selector-card">
+                <span class="service-icon">✨</span>
+                <h3>Occasion Styling</h3>
+                <span class="service-tag">Event-specific</span>
+                <p>Perfect outfit for any special occasion. From cocktail parties to destination events, we ensure you look impeccable.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>6-8 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span>Event details</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Occasion Form</span>
+            </a>
+
+            <!-- WARDROBE CURATION -->
+            <a href="wardrobe-form.html" class="service-selector-card">
+                <span class="service-icon">👔</span>
+                <h3>Wardrobe Curation</h3>
+                <span class="service-tag">Transform</span>
+                <p>Complete wardrobe refresh. We'll edit, organize, and rebuild your closet with versatile, timeless pieces that work for you.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>10-12 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>In-home service</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Wardrobe Form</span>
+            </a>
+
+            <!-- SEASONAL UPDATE -->
+            <a href="seasonal-form.html" class="service-selector-card">
+                <span class="service-icon">🍂</span>
+                <h3>Seasonal Update</h3>
+                <span class="service-tag">Quarterly</span>
+                <p>Stay current with seasonal trends. Quarterly wardrobe refresh to keep your style evolving while maintaining your signature aesthetic.</p>
+
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>5-7 min form</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Ongoing service</span>
+                    </div>
+                </div>
+
+                <span class="service-cta">Start Seasonal Form</span>
+            </a>
+        </div>
+
+        <!-- HELP SECTION -->
+        <div class="help-section">
+            <h3>Not Sure Which Service is Right for You?</h3>
+            <p>We're here to help you choose the perfect styling service for your needs.</p>
+            <div class="help-buttons">
+                <a href="index.html#contact" class="btn">Contact Us</a>
+                <button onclick="openWhatsApp()" class="btn btn-primary">Chat on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/thestylebureau" target="_blank">Instagram</a>
+            <a href="#" target="_blank">Pinterest</a>
+            <a href="mailto:hello@thestylebureau.com">Email</a>
+        </div>
+        <p style="font-size: 0.9rem; color: #666; font-weight: 300;">&copy; 2024 The Style Bureau. Curating elegance, one wardrobe at a time.</p>
+    </footer>
+
+    <script src="js/homepage.js"></script>
+</body>
+</html>

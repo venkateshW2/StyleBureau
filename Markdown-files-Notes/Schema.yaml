@@ -1,0 +1,639 @@
+ðŸ“Š TABLE: Personal Shopping
+ID: tblVmqcOHk5vvgsaK
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Clients
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Select
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted "
+    - "In Progress"
+    - "Completed"
+
+Field: Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone
+  Type: phoneNumber
+
+Field: City
+  Type: singleLineText
+
+Field: Shopping Type
+  Type: singleSelect
+  Options:
+    - "In-Person"
+    - "Virtual"
+    - "Both"
+
+Field: Shopping Needs
+  Type: multipleSelects
+  Options:
+    - "Everyday"
+    - "Work"
+    - "Special"
+    - "Occasion"
+    - "Formal"
+    - "Seasonal"
+    - "Complete Makeover"
+    - "Accessories"
+
+Field: Specific Occasion
+  Type: singleLineText
+
+Field: Shopping Goals
+  Type: multilineText
+
+Field: Style Preferences
+  Type: multilineText
+
+Field: Size
+  Type: singleLineText
+
+Field: Body Type
+  Type: singleSelect
+  Options:
+    - "Petite"
+    - "Tall"
+    - "Athletic"
+    - "Curvy"
+    - "Plus Size"
+    - "Average"
+
+Field: Budget Range
+  Type: singleSelect
+  Options:
+    - "Under 50K"
+    - "50K-1L"
+    - "1L-2L"
+    - "2L-5L"
+    - "5L+"
+    - "Flexible "
+
+Field: Preferred Stores
+  Type: multilineText
+
+Field: Shopping Challenges
+  Type: multilineText
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To 
+  Type: singleLineText
+
+Field: Next Action
+  Type: singleLineText
+
+
+
+ðŸ“Š TABLE: Occasion Styling
+ID: tblAIPQ8xUnTUxZMl
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Client
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Status
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted"
+    - "In Progress"
+    - "Completed"
+
+Field: Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone
+  Type: phoneNumber
+
+Field: Event Type
+  Type: singleSelect
+  Options:
+    - "Wedding Guest "
+    - "Engagement"
+    - "Cocktail Party"
+    - "Gala"
+    - "Date Night"
+    - "Birthday"
+    - "Networking"
+    - "Other"
+
+Field: Event Date
+  Type: date
+
+Field: Event Location
+  Type: singleLineText
+
+Field: Dress Code
+  Type: singleSelect
+  Options:
+    - "Casual"
+    - "Smart Casual"
+    - "Cocktail"
+    - "Semi-Formal"
+    - "Black Tie"
+    - "Traditional"
+
+Field: Style Vision
+  Type: multilineText
+
+Field: Styling Needs
+  Type: multipleSelects
+  Options:
+    - "Complete Outfit"
+    - "Existing Wardrobe"
+    - "Personal Shopping"
+    - "Accessories"
+    - "Hair/Makeup"
+    - "Footwear"
+
+Field: Size
+  Type: singleLineText
+
+Field: Budget Range
+  Type: singleSelect
+  Options:
+    - "Under 50K"
+    - "50K-1L"
+    - "1L- 2L"
+    - "2L-5L"
+    - "5L+"
+    - "Flexible"
+
+Field: Existing Pieces
+  Type: multilineText
+
+Field: Timeline
+  Type: singleSelect
+  Options:
+    - "Urgent"
+    - "1 Week"
+    - "2 Week"
+    - "1 Month"
+    - "Flexible"
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To
+  Type: singleLineText
+
+Field: Next Action
+  Type: singleLineText
+
+
+
+Ÿ“Š TABLE: Wardrobe Curation
+ID: tblGd6qGEMQMGLAmD
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Client
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Status
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted"
+    - "In progress"
+    - "Completed"
+
+Field: Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone
+  Type: phoneNumber
+
+Field: Service Type
+  Type: singleSelect
+  Options:
+    - "Full Curation"
+    - "Audit & Organisation"
+    - "Capsule Creation"
+    - "Virtual"
+
+Field: Wardrobe Challenges
+  Type: multipleSelects
+  Options:
+    - "Too Cluttered"
+    - "Nothing to Wear"
+    - "Outdated Pieces"
+    - "Disorganised"
+    - "Style Confusion"
+    - "Mixing /Matching"
+
+Field: Wardrobe Size
+  Type: singleSelect
+  Options:
+    - "Small"
+    - "Medium"
+    - "Large"
+    - "Very Large"
+
+Field: Last Declutter
+  Type: singleSelect
+  Options:
+    - "Recent "
+    - "1 year Ago"
+    - "2-3 years "
+    - "Never"
+
+Field: Curation Goals
+  Type: multipleSelects
+  Options:
+    - "Minimize"
+    - "Organise"
+    - "Define Style"
+    - "Versatile Pieces"
+    - "Capsule"
+    - "Gap Analysis"
+    - "Sustainable"
+
+Field: Lifestyle
+  Type: multilineText
+
+Field: Work %
+  Type: number
+
+Field: Casual %
+  Type: number
+
+Field: Active%
+  Type: number
+
+Field: Formal%
+  Type: number
+
+Field: Budget For New Pieces
+  Type: singleSelect
+  Options:
+    - "Not Shopping"
+    - "Under 20K"
+    - "20K-50K"
+    - "50K-100K"
+    - "100K-200K"
+    - "200K+ "
+    - "Flexible"
+
+Field: Timeline
+  Type: singleSelect
+  Options:
+    - "Urgent"
+    - "1 Week"
+    - "2 Week"
+    - "1 Month"
+    - "Flexible"
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To
+  Type: singleLineText
+
+Field: Next Action 
+  Type: singleLineText
+
+“Š TABLE: Bridal Consultations
+ID: tblIi3hp2XqT96PGh
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Client
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Status
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted"
+    - "In Progress"
+    - "Completed"
+
+Field: Bride Name
+  Type: singleLineText
+
+Field: Groom Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone Number
+  Type: phoneNumber
+
+Field: Wedding Date
+  Type: dateTime
+
+Field: Wedding Location
+  Type: singleLineText
+
+Field: Cultural Background
+  Type: singleLineText
+
+Field: Budget Range
+  Type: singleSelect
+  Options:
+    - "Under 50K"
+    - "50K-1L"
+    - "1L-2L"
+    - "2L-5L"
+    - "5L+"
+    - "Flexible"
+
+Field: Bride Size
+  Type: singleLineText
+
+Field: Groom Size
+  Type: singleLineText
+
+Field: Wedding Theme
+  Type: multilineText
+
+Field: Style Preference
+  Type: multilineText
+
+Field: Special Requirements
+  Type: multilineText
+
+Field: Pintrest Links
+  Type: url
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To
+  Type: singleLineText
+
+Field: Next Action
+  Type: singleLineText
+
+
+ðŸ“Š TABLE: Virtual Consultations
+ID: tbl9GUctwcQP09KPq
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Client
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Status
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted"
+    - "In Progress"
+    - "Completed"
+
+Field: Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone Number
+  Type: phoneNumber
+
+Field: Location
+  Type: singleLineText
+
+Field: Timezone
+  Type: singleLineText
+
+Field: Consultation Type
+  Type: singleSelect
+  Options:
+    - "Video Call"
+    - "Phone "
+    - "Email"
+
+Field: Preferred Date
+  Type: date
+
+Field: Preferred Time
+  Type: singleLineText
+
+Field: Style Goals
+  Type: multilineText
+
+Field: Age Range
+  Type: singleSelect
+  Options:
+    - "18-25"
+    - "26-35"
+    - "36-45"
+    - "46-55"
+    - "56+"
+
+Field: Gender
+  Type: singleSelect
+  Options:
+    - "Male"
+    - "Female"
+    - "Non-Binary"
+    - "Prefer Not to Say"
+
+Field: Budget Range 
+  Type: singleSelect
+  Options:
+    - "Under 50K"
+    - "50K-1L"
+    - "1L-2L"
+    - "2L-5L"
+    - "5L+"
+    - "Flexible"
+
+Field: Style Challenges
+  Type: multilineText
+
+Field: Pinterest Links
+  Type: url
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To
+  Type: singleLineText
+
+Field: Next Action
+  Type: singleLineText
+
+
+
+
+  ðŸ“Š TABLE: Seasonal Update
+ID: tbldsntBWIKvCfa3P
+
+FIELDS:
+================================================================================
+
+Field: Consultation ID
+  Type: autoNumber
+
+Field: Client
+  Type: multipleRecordLinks
+  Linked to: tblbdknLaSJAXDtQH
+
+Field: Submission Date
+  Type: createdTime
+
+Field: Status 
+  Type: singleSelect
+  Options:
+    - "New"
+    - "Contacted"
+    - "In Progress"
+    - "Completed"
+
+Field: Name
+  Type: singleLineText
+
+Field: Email
+  Type: email
+
+Field: Phone
+  Type: phoneNumber
+
+Field: Season
+  Type: singleSelect
+  Options:
+    - "Spring"
+    - "Summer"
+    - "Monsoon"
+    - "Autumn"
+    - "Winter"
+
+Field: Climate
+  Type: singleSelect
+  Options:
+    - "Tropical"
+    - "Hot & Dry"
+    - "Temperate"
+    - "Cold"
+    - "Variable"
+
+Field: Piece Types Needed
+  Type: multipleSelects
+  Options:
+    - "Tops"
+    - "Bottoms"
+    - "Dresses"
+    - "Outerwear"
+    - "Knitwear"
+    - "Footwear"
+    - "Accessories"
+    - "Activewear"
+
+Field: Update Type
+  Type: singleSelect
+  Options:
+    - "Few Key Pieces"
+    - "Moderate Refresh"
+    - "Significant Update"
+    - "Complete Overhaul"
+
+Field: Specific Needs
+  Type: multilineText
+
+Field: Lifestyle Use
+  Type: multipleSelects
+  Options:
+    - "Work"
+    - "Casual"
+    - "Social"
+    - "Travel"
+    - "Active"
+    - "Special Occasions"
+
+Field: Size
+  Type: singleLineText
+
+Field: Budget Range
+  Type: singleSelect
+  Options:
+    - "Under 50K"
+    - "50K-1L"
+    - "1L-2L"
+    - "2L-5L"
+    - "5L+"
+    - "Flexible"
+
+Field: Current Wardrobe
+  Type: multilineText
+
+Field: Gaps to Fill
+  Type: multilineText
+
+Field: Timeline
+  Type: singleSelect
+  Options:
+    - "Urgent "
+    - "1 Week"
+    - "2 Week"
+    - "1 Month"
+    - "Flexible"
+
+Field: Additional Info
+  Type: multilineText
+
+Field: Assigned To
+  Type: singleLineText
+
+Field: Next Action
+  Type: singleLineText

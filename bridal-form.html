@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridal Consultation - The Style Bureau</title>
+    <meta name="description" content="Complete our detailed bridal consultation questionnaire to receive personalized styling recommendations.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/consultation.css">
+
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The Style Bureau</a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <h1>Bridal Consultation Questionnaire</h1>
+            <p class="subtitle">Help us understand your preferences and requirements to provide personalized recommendations</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Step 1 of 9</p>
+        </div>
+
+        <!-- CONSULTATION FORM -->
+        <form id="consultationForm">
+
+            <!-- STEP 1: Basic Information -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Basic Information</h2>
+                <p class="step-description">Let's start with some basic details</p>
+
+                <div class="form-group">
+                    <label for="brideName" class="required">Bride's Name</label>
+                    <input type="text" id="brideName" name="brideName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="groomName">Groom's Name</label>
+                    <input type="text" id="groomName" name="groomName">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactNumber" class="required">Contact Number</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="weddingDate" class="required">Wedding Date</label>
+                    <input type="date" id="weddingDate" name="weddingDate" required>
+                </div>
+
+                <div class="form-navigation">
+                    <div></div>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Location & Cultural Considerations -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Location & Cultural Considerations</h2>
+                <p class="step-description">Tell us about your location and cultural background</p>
+
+                <div class="form-group">
+                    <label for="country" class="required">Country of Residence</label>
+                    <input type="text" id="country" name="country" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Climate/Weather</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="climate" value="Tropical/Hot" required> Tropical/Hot</label>
+                        <label><input type="radio" name="climate" value="Temperate"> Temperate</label>
+                        <label><input type="radio" name="climate" value="Cold/Winter"> Cold/Winter</label>
+                        <label><input type="radio" name="climate" value="Variable/Four Seasons"> Variable/Four Seasons</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="culturalBackground">Cultural Background</label>
+                    <input type="text" id="culturalBackground" name="culturalBackground">
+                </div>
+
+                <div class="form-group">
+                    <label for="religiousConsiderations">Religious Considerations</label>
+                    <textarea id="religiousConsiderations" name="religiousConsiderations"></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Wedding Style & Overall Vision -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Wedding Style & Overall Vision</h2>
+                <p class="step-description">Share your vision for the wedding</p>
+
+                <div class="form-group">
+                    <label for="weddingTheme">Wedding Theme/Style</label>
+                    <textarea id="weddingTheme" name="weddingTheme" rows="3"
+                              placeholder="Describe your wedding theme (e.g., Traditional/Classic, Modern, Bohemian, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="stylePreference">Style Preference & Vision</label>
+                    <textarea id="stylePreference" name="stylePreference" rows="4"
+                              placeholder="Describe your overall vision, color palette, and style preferences..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Lifestyle & Practical Considerations -->
+            <div class="form-step" data-step="4">
+                <h2 class="step-title">Lifestyle & Practical Considerations</h2>
+                <p class="step-description">Help us understand your lifestyle preferences</p>
+
+                <div class="form-group">
+                    <label class="required">Typical Lifestyle</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="lifestyle" value="Professional/Corporate" required> Professional/Corporate</label>
+                        <label><input type="radio" name="lifestyle" value="Creative/Artistic"> Creative/Artistic</label>
+                        <label><input type="radio" name="lifestyle" value="Casual/Relaxed"> Casual/Relaxed</label>
+                        <label><input type="radio" name="lifestyle" value="Active/Sporty"> Active/Sporty</label>
+                        <label><input type="radio" name="lifestyle" value="Traditional/Conservative"> Traditional/Conservative</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Comfort Level Priority</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="comfortLevel" value="High (must be comfortable throughout)" required> High (must be comfortable throughout)</label>
+                        <label><input type="radio" name="comfortLevel" value="Medium (some compromise for style)"> Medium (some compromise for style)</label>
+                        <label><input type="radio" name="comfortLevel" value="Low (style is priority)"> Low (style is priority)</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Post-Wedding Usage</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="postWeddingUsage" value="Prefer versatile pieces for re-wearing"> Prefer versatile pieces for re-wearing</label>
+                        <label><input type="radio" name="postWeddingUsage" value="One-time occasion outfits are fine"> One-time occasion outfits are fine</label>
+                        <label><input type="radio" name="postWeddingUsage" value="Mix of both"> Mix of both</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Maintenance Preference</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="maintenance" value="Low maintenance (easy care fabrics)"> Low maintenance (easy care fabrics)</label>
+                        <label><input type="radio" name="maintenance" value="Don't mind high maintenance"> Don't mind high maintenance</label>
+                        <label><input type="radio" name="maintenance" value="Willing to dry clean as needed"> Willing to dry clean as needed</label>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Body Type & Sizing Information -->
+            <div class="form-step" data-step="5">
+                <h2 class="step-title">Body Type & Sizing Information</h2>
+                <p class="step-description">Help us provide the best fit recommendations</p>
+
+                <h3 style="font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--gold);">For the Bride</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="brideHeight">Height</label>
+                        <input type="text" id="brideHeight" name="brideHeight" placeholder="e.g., 5'6&quot;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brideDressSize">Dress Size</label>
+                        <input type="text" id="brideDressSize" name="brideDressSize" placeholder="e.g., US 8, UK 12">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Body Shape</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="brideBodyShape" value="Hourglass"> Hourglass</label>
+                        <label><input type="radio" name="brideBodyShape" value="Pear/Triangle"> Pear/Triangle</label>
+                        <label><input type="radio" name="brideBodyShape" value="Apple/Round"> Apple/Round</label>
+                        <label><input type="radio" name="brideBodyShape" value="Rectangle/Athletic"> Rectangle/Athletic</label>
+                        <label><input type="radio" name="brideBodyShape" value="Inverted Triangle"> Inverted Triangle</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="brideHighlightAreas">Areas you'd like to highlight or be mindful of</label>
+                    <textarea id="brideHighlightAreas" name="brideHighlightAreas"></textarea>
+                </div>
+
+                <h3 style="font-size: 1.2rem; margin: 2.5rem 0 1.5rem; color: var(--gold);">For the Groom</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="groomHeight">Height</label>
+                        <input type="text" id="groomHeight" name="groomHeight" placeholder="e.g., 5'10&quot;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="groomSize">Suit/Shirt Size</label>
+                        <input type="text" id="groomSize" name="groomSize" placeholder="e.g., 40R, M">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Body Type</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="groomBodyType" value="Athletic/V-Shape"> Athletic/V-Shape</label>
+                        <label><input type="radio" name="groomBodyType" value="Rectangle/Straight"> Rectangle/Straight</label>
+                        <label><input type="radio" name="groomBodyType" value="Triangle/Pear"> Triangle/Pear</label>
+                        <label><input type="radio" name="groomBodyType" value="Round/Oval"> Round/Oval</label>
+                        <label><input type="radio" name="groomBodyType" value="Inverted Triangle"> Inverted Triangle</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Fit Preference</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="groomFitPreference" value="Slim/Tailored Fit"> Slim/Tailored Fit</label>
+                        <label><input type="radio" name="groomFitPreference" value="Regular Fit"> Regular Fit</label>
+                        <label><input type="radio" name="groomFitPreference" value="Relaxed/Comfortable Fit"> Relaxed/Comfortable Fit</label>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 6: Budget & Shopping Preferences -->
+            <div class="form-step" data-step="6">
+                <h2 class="step-title">Budget & Shopping Preferences</h2>
+                <p class="step-description">Help us understand your budget and shopping preferences</p>
+
+                <div class="form-group">
+                    <label class="required">Overall Budget Range</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="budgetRange" value="Under 50K" required> Under ₹50,000</label>
+                        <label><input type="radio" name="budgetRange" value="50K-1L"> ₹50,000 - ₹1,00,000</label>
+                        <label><input type="radio" name="budgetRange" value="1L-2L"> ₹1,00,000 - ₹2,00,000</label>
+                        <label><input type="radio" name="budgetRange" value="2L-5L"> ₹2,00,000 - ₹5,00,000</label>
+                        <label><input type="radio" name="budgetRange" value="5L+"> ₹5,00,000+</label>
+                        <label><input type="radio" name="budgetRange" value="Flexible "> Flexible</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Investment Priority</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="investmentPriority" value="Main wedding outfit"> Main wedding outfit</label>
+                        <label><input type="radio" name="investmentPriority" value="Multiple event outfits"> Multiple event outfits</label>
+                        <label><input type="radio" name="investmentPriority" value="Accessories and details"> Accessories and details</label>
+                        <label><input type="radio" name="investmentPriority" value="Evenly distributed"> Evenly distributed</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Shopping Preference</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="shoppingPreference" value="Ready-to-wear from stores"> Ready-to-wear from stores</label>
+                        <label><input type="radio" name="shoppingPreference" value="Custom-made/Tailored"> Custom-made/Tailored</label>
+                        <label><input type="radio" name="shoppingPreference" value="Mix of both"> Mix of both</label>
+                        <label><input type="radio" name="shoppingPreference" value="Designer/Couture"> Designer/Couture</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Timeline</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="timeline" value="Need items within 1-2 months" required> Need items within 1-2 months</label>
+                        <label><input type="radio" name="timeline" value="3-6 months available"> 3-6 months available</label>
+                        <label><input type="radio" name="timeline" value="6+ months (can accommodate custom work)"> 6+ months (can accommodate custom work)</label>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 7: Specific Requirements & Preferences -->
+            <div class="form-step" data-step="7">
+                <h2 class="step-title">Specific Requirements & Preferences</h2>
+                <p class="step-description">Tell us about your specific needs</p>
+
+                <div class="form-group">
+                    <label class="required">Number of Wedding Events/Outfits Needed</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="numberOfEvents" value="Main wedding ceremony only" required> Main wedding ceremony only</label>
+                        <label><input type="radio" name="numberOfEvents" value="2-3 events (ceremony, reception, etc.)"> 2-3 events (ceremony, reception, etc.)</label>
+                        <label><input type="radio" name="numberOfEvents" value="4-5 events (multiple ceremonies/celebrations)"> 4-5 events (multiple ceremonies/celebrations)</label>
+                        <label><input type="radio" name="numberOfEvents" value="6+ events"> 6+ events</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fabricPreferences">Fabric Preferences</label>
+                    <input type="text" id="fabricPreferences" name="fabricPreferences" placeholder="e.g., silk, cotton, chiffon, velvet">
+                    <p class="helper-text">List any fabrics you prefer or want to avoid</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="embellishmentPreferences">Embellishment/Detail Preferences</label>
+                    <input type="text" id="embellishmentPreferences" name="embellishmentPreferences" placeholder="e.g., embroidery, beading, sequins, minimal">
+                </div>
+
+                <div class="form-group">
+                    <label for="jewelryRequirements">Jewelry Requirements</label>
+                    <textarea id="jewelryRequirements" name="jewelryRequirements"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="footwearPreferences">Footwear Preferences</label>
+                    <textarea id="footwearPreferences" name="footwearPreferences"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="colorsToAvoid">Any specific colors to avoid?</label>
+                    <input type="text" id="colorsToAvoid" name="colorsToAvoid">
+                </div>
+
+                <div class="form-group">
+                    <label for="stylesToAvoid">Any specific styles or silhouettes to avoid?</label>
+                    <textarea id="stylesToAvoid" name="stylesToAvoid"></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 8: Inspiration & References -->
+            <div class="form-step" data-step="8">
+                <h2 class="step-title">Inspiration & References</h2>
+                <p class="step-description">Share your style inspiration with us</p>
+
+                <div class="form-group">
+                    <label for="favoriteDesigners">Favorite designers or brands</label>
+                    <textarea id="favoriteDesigners" name="favoriteDesigners"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="styleInspiration">Celebrity/influencer style inspiration</label>
+                    <textarea id="styleInspiration" name="styleInspiration"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="pinterestLinks">Pinterest boards or Instagram references</label>
+                    <input type="url" id="pinterestLinks" name="pinterestLinks" placeholder="Paste links here">
+                    <p class="helper-text">You can add multiple links separated by commas</p>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 9: Additional Information -->
+            <div class="form-step" data-step="9">
+                <h2 class="step-title">Additional Information</h2>
+                <p class="step-description">Any final details you'd like to share</p>
+
+                <div class="form-group">
+                    <label for="allergies">Any allergies or sensitivities to certain fabrics or materials?</label>
+                    <textarea id="allergies" name="allergies"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchasedItems">Have you already purchased any items? If yes, please describe</label>
+                    <textarea id="purchasedItems" name="purchasedItems"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="previousExperiences">Previous shopping experiences (positive or negative) that might inform our recommendations</label>
+                    <textarea id="previousExperiences" name="previousExperiences"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Anything else we should know to help us provide the best recommendations?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Questionnaire</button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- LOADING STATE -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your questionnaire...</p>
+        </div>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-you" id="thankYou">
+            <h2>Thank You!</h2>
+            <p>Your bridal consultation questionnaire has been submitted successfully.</p>
+            <p>We'll review your responses and get back to you within 24-48 hours with personalized recommendations.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="js/airtable-config.js"></script>
+    <script src="js/airtable-integration.js"></script>
+    <script src="js/consultation.js"></script>
+</body>
+</html>

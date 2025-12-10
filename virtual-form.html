@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Styling Consultation - The Style Bureau</title>
+    <meta name="description" content="Book a virtual styling consultation with The Style Bureau from anywhere in the world.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/consultation.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The Style Bureau</a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <h1>Virtual Styling Consultation</h1>
+            <p class="subtitle">Get personalized styling guidance from anywhere in the world</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Step 1 of 5</p>
+        </div>
+
+        <!-- CONSULTATION FORM -->
+        <form id="consultationForm">
+
+            <!-- STEP 1: Basic Information -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Basic Information</h2>
+                <p class="step-description">Let's start with your contact details</p>
+
+                <div class="form-group">
+                    <label for="name" class="required">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="required">Contact Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location" class="required">Your Location</label>
+                        <input type="text" id="location" name="location" placeholder="City, Country" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timezone" class="required">Timezone</label>
+                        <select id="timezone" name="timezone" required>
+                            <option value="">Select your timezone</option>
+                            <option value="IST">IST (India)</option>
+                            <option value="EST">EST (US East)</option>
+                            <option value="PST">PST (US West)</option>
+                            <option value="GMT">GMT (UK)</option>
+                            <option value="CET">CET (Europe)</option>
+                            <option value="AEST">AEST (Australia)</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <div></div>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Consultation Preferences -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Consultation Preferences</h2>
+                <p class="step-description">When would you like to schedule your virtual session?</p>
+
+                <div class="form-group">
+                    <label class="required">Preferred Consultation Type</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="consultationType" value="Video Call" required> Video Call</label>
+                        <label><input type="radio" name="consultationType" value="Phone "> Phone</label>
+                        <label><input type="radio" name="consultationType" value="Email"> Email</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredDate">Preferred Date Range</label>
+                    <input type="date" id="preferredDate" name="preferredDate">
+                    <p class="helper-text">We'll work with your schedule to find the best time</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Best Time of Day</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="timePreference" value="Morning (9am-12pm)"> Morning (9am-12pm)</label>
+                        <label><input type="checkbox" name="timePreference" value="Afternoon (12pm-5pm)"> Afternoon (12pm-5pm)</label>
+                        <label><input type="checkbox" name="timePreference" value="Evening (5pm-8pm)"> Evening (5pm-8pm)</label>
+                        <label><input type="checkbox" name="timePreference" value="Flexible "> Flexible</label>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Style Goals & Needs -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Style Goals & Needs</h2>
+                <p class="step-description">What would you like help with?</p>
+
+                <div class="form-group">
+                    <label class="required">What brings you to virtual styling?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="styleNeeds" value="Complete wardrobe refresh"> Complete wardrobe refresh</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Style for specific occasion"> Style for specific occasion</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Professional/work wardrobe"> Professional/work wardrobe</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Casual/everyday style"> Casual/everyday style</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Color and style analysis"> Color and style analysis</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Outfit coordination help"> Outfit coordination help</label>
+                        <label><input type="checkbox" name="styleNeeds" value="Shopping guidance"> Shopping guidance</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="styleGoals" class="required">Describe your style goals</label>
+                    <textarea id="styleGoals" name="styleGoals" rows="4" placeholder="Tell us what you'd like to achieve with styling..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="styleInspiration">Style Inspiration</label>
+                    <input type="text" id="styleInspiration" name="styleInspiration" placeholder="Celebrities, influencers, brands you love">
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Personal Details & Preferences -->
+            <div class="form-step" data-step="4">
+                <h2 class="step-title">Personal Details</h2>
+                <p class="step-description">Help us understand your style and fit preferences</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age Range</label>
+                        <select id="age" name="age">
+                            <option value="">Select age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56+">56+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer Not to Say">Prefer Not to Say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height</label>
+                        <input type="text" id="height" name="height" placeholder="e.g., 5'6&quot; or 168cm">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="size">Typical Size</label>
+                        <input type="text" id="size" name="size" placeholder="e.g., US 8, UK 12, M">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bodyType">Body Type</label>
+                    <select id="bodyType" name="bodyType">
+                        <option value="">Select if comfortable sharing</option>
+                        <option value="Hourglass">Hourglass</option>
+                        <option value="Pear/Triangle">Pear/Triangle</option>
+                        <option value="Apple/Round">Apple/Round</option>
+                        <option value="Rectangle/Athletic">Rectangle/Athletic</option>
+                        <option value="Inverted Triangle">Inverted Triangle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fitPreferences">Fit Preferences</label>
+                    <textarea id="fitPreferences" name="fitPreferences" rows="3" placeholder="Any areas you'd like to highlight or be mindful of?"></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Budget & Additional Info -->
+            <div class="form-step" data-step="5">
+                <h2 class="step-title">Budget & Additional Details</h2>
+                <p class="step-description">Final details to help us serve you better</p>
+
+                <div class="form-group">
+                    <label class="required">Budget Range for Styling Services</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="budget" value="Under 50K" required> Under ₹50,000</label>
+                        <label><input type="radio" name="budget" value="50K-1L"> ₹50,000 - ₹1,00,000</label>
+                        <label><input type="radio" name="budget" value="1L-2L"> ₹1,00,000 - ₹2,00,000</label>
+                        <label><input type="radio" name="budget" value="2L-5L"> ₹2,00,000 - ₹5,00,000</label>
+                        <label><input type="radio" name="budget" value="5L+"> ₹5,00,000+</label>
+                        <label><input type="radio" name="budget" value="Flexible"> Flexible</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="shoppingBudget">Shopping Budget (if applicable)</label>
+                    <input type="text" id="shoppingBudget" name="shoppingBudget" placeholder="Budget for purchasing new pieces">
+                </div>
+
+                <div class="form-group">
+                    <label for="challenges">Style Challenges</label>
+                    <textarea id="challenges" name="challenges" rows="3" placeholder="Any specific challenges you face with styling or shopping?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="pinterestLinks">Pinterest/Instagram References</label>
+                    <input type="url" id="pinterestLinks" name="pinterestLinks" placeholder="Share links to your style inspiration">
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Anything else we should know?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- LOADING STATE -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your consultation request...</p>
+        </div>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-you" id="thankYou">
+            <h2>Thank You!</h2>
+            <p>Your virtual styling consultation request has been submitted successfully.</p>
+            <p>We'll review your preferences and reach out within 24-48 hours to schedule your session and discuss next steps.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="js/airtable-config.js"></script>
+    <script src="js/airtable-integration.js"></script>
+    <script src="js/consultation.js"></script>
+</body>
+</html>

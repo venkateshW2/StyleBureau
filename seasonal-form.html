@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Update Consultation - The Style Bureau</title>
+    <meta name="description" content="Refresh your wardrobe for the new season with The Style Bureau.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/consultation.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The Style Bureau</a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <h1>Seasonal Update Consultation</h1>
+            <p class="subtitle">Refresh your wardrobe for the new season</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Step 1 of 3</p>
+        </div>
+
+        <!-- CONSULTATION FORM -->
+        <form id="consultationForm">
+
+            <!-- STEP 1: Basic Information & Season -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Basic Information</h2>
+                <p class="step-description">Let's start with your details</p>
+
+                <div class="form-group">
+                    <label for="name" class="required">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="required">Contact Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city" class="required">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="season" class="required">Which season are you updating for?</label>
+                    <select id="season" name="season" required>
+                        <option value="">Select season</option>
+                        <option value="Spring">Spring</option>
+                        <option value="Summer">Summer</option>
+                        <option value="Monsoon">Monsoon</option>
+                        <option value="Autumn">Autumn</option>
+                        <option value="Winter">Winter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="climate">Your local climate</label>
+                    <select id="climate" name="climate">
+                        <option value="">Select climate type</option>
+                        <option value="Tropical">Tropical</option>
+                        <option value="Hot & Dry">Hot & Dry</option>
+                        <option value="Temperate">Temperate</option>
+                        <option value="Cold">Cold</option>
+                        <option value="Variable">Variable</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age Range</label>
+                        <select id="age" name="age">
+                            <option value="">Select age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56+">56+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()" style="visibility: hidden;">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Seasonal Needs & Preferences -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Seasonal Needs & Preferences</h2>
+                <p class="step-description">What do you need for the upcoming season?</p>
+
+                <div class="form-group">
+                    <label>What type of pieces are you looking for?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="pieceTypes" value="Tops"> Tops</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Bottoms"> Bottoms</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Dresses"> Dresses</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Outerwear"> Outerwear</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Knitwear"> Knitwear</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Footwear"> Footwear</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Accessories"> Accessories</label>
+                        <label><input type="checkbox" name="pieceTypes" value="Activewear"> Activewear</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="updateType" class="required">Type of update you need</label>
+                    <select id="updateType" name="updateType" required>
+                        <option value="">Select update type</option>
+                        <option value="Few Key Pieces">Few Key Pieces</option>
+                        <option value="Moderate Refresh">Moderate Refresh</option>
+                        <option value="Significant Update">Significant Update</option>
+                        <option value="Complete Overhaul">Complete Overhaul</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="specificNeeds">What specific needs do you have?</label>
+                    <textarea id="specificNeeds" name="specificNeeds" rows="4"
+                              placeholder="e.g., Need work-appropriate summer dresses, breathable formal wear, layering pieces..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>What will you be using these pieces for?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="lifestyle" value="Work"> Work</label>
+                        <label><input type="checkbox" name="lifestyle" value="Casual"> Casual</label>
+                        <label><input type="checkbox" name="lifestyle" value="Social"> Social</label>
+                        <label><input type="checkbox" name="lifestyle" value="Travel"> Travel</label>
+                        <label><input type="checkbox" name="lifestyle" value="Active"> Active</label>
+                        <label><input type="checkbox" name="lifestyle" value="Special Occasions"> Special Occasions</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="size">Your Size</label>
+                        <input type="text" id="size" name="size" placeholder="e.g., S, M, L, 8, 10">
+                    </div>
+                    <div class="form-group">
+                        <label for="bodyType">Body Type</label>
+                        <select id="bodyType" name="bodyType">
+                            <option value="">Select body type</option>
+                            <option value="Petite">Petite</option>
+                            <option value="Tall">Tall</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Curvy">Curvy</option>
+                            <option value="Plus Size">Plus Size</option>
+                            <option value="Average">Average</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="colorPreferences">Color preferences for this season</label>
+                    <input type="text" id="colorPreferences" name="colorPreferences"
+                           placeholder="Colors you're drawn to this season">
+                </div>
+
+                <div class="form-group">
+                    <label for="trendInterest">Interest in trends</label>
+                    <select id="trendInterest" name="trendInterest">
+                        <option value="">Select preference</option>
+                        <option value="very-trendy">Very interested - show me latest trends</option>
+                        <option value="some-trends">Some trends, but mostly classic</option>
+                        <option value="timeless">Prefer timeless, classic pieces</option>
+                        <option value="no-trends">Not interested in trends</option>
+                    </select>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Budget & Additional Details -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Budget & Additional Details</h2>
+                <p class="step-description">Complete your seasonal update consultation</p>
+
+                <div class="form-group">
+                    <label for="budget" class="required">Budget for seasonal update</label>
+                    <select id="budget" name="budget" required>
+                        <option value="">Select budget range</option>
+                        <option value="Under 50K">Under ₹50,000</option>
+                        <option value="50K-1L">₹50,000 - ₹1,00,000</option>
+                        <option value="1L-2L">₹1,00,000 - ₹2,00,000</option>
+                        <option value="2L-5L">₹2,00,000 - ₹5,00,000</option>
+                        <option value="5L+">₹5,00,000+</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentWardrobe">What do you already have from last season?</label>
+                    <textarea id="currentWardrobe" name="currentWardrobe" rows="3"
+                              placeholder="Tell us about existing seasonal pieces that still work..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapsToFill">What's missing from your current wardrobe?</label>
+                    <textarea id="gapsToFill" name="gapsToFill" rows="3"
+                              placeholder="What gaps need to be filled? What didn't work last season?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="shoppingPreference">Shopping preference</label>
+                    <select id="shoppingPreference" name="shoppingPreference">
+                        <option value="">Select preference</option>
+                        <option value="personal-shopping">Personal Shopping (Shop together)</option>
+                        <option value="curated-list">Curated List (Shop on your own)</option>
+                        <option value="online-only">Online Shopping Only</option>
+                        <option value="mix">Mix of In-Person & Online</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredStores">Preferred stores or brands</label>
+                    <input type="text" id="preferredStores" name="preferredStores"
+                           placeholder="Any favorite places to shop?">
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">When do you need the pieces?</label>
+                    <select id="timeline" name="timeline">
+                        <option value="">Select timeline</option>
+                        <option value="Urgent ">Urgent</option>
+                        <option value="1 Week">1 Week</option>
+                        <option value="2 Week">2 Week</option>
+                        <option value="1 Month">1 Month</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspiration">Style inspiration for this season</label>
+                    <textarea id="inspiration" name="inspiration" rows="2"
+                              placeholder="Pinterest boards, Instagram accounts, or seasonal looks you love"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Anything else we should know?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"
+                              placeholder="Any specific concerns, preferences, or requests..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- LOADING STATE -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your consultation request...</p>
+        </div>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-you" id="thankYou">
+            <h2>Thank You!</h2>
+            <p>Your seasonal update consultation has been submitted successfully.</p>
+            <p>We'll curate the perfect seasonal pieces for you and get back to you within 24-48 hours.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="js/airtable-config.js"></script>
+    <script src="js/airtable-integration.js"></script>
+    <script src="js/consultation.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occasion Styling Consultation - The Style Bureau</title>
+    <meta name="description" content="Get styled for your special occasion with The Style Bureau.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/consultation.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The Style Bureau</a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <h1>Occasion Styling Consultation</h1>
+            <p class="subtitle">Let's create the perfect look for your special event</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Step 1 of 4</p>
+        </div>
+
+        <!-- CONSULTATION FORM -->
+        <form id="consultationForm">
+
+            <!-- STEP 1: Basic Information -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Basic Information</h2>
+                <p class="step-description">Let's start with your contact details</p>
+
+                <div class="form-group">
+                    <label for="name" class="required">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="required">Contact Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city" class="required">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country">
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()" style="visibility: hidden;">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Event Details -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Event Details</h2>
+                <p class="step-description">Tell us about your occasion</p>
+
+                <div class="form-group">
+                    <label for="eventType" class="required">Type of Event</label>
+                    <select id="eventType" name="eventType" required>
+                        <option value="">Select event type</option>
+                        <option value="Wedding Guest ">Wedding Guest</option>
+                        <option value="Engagement">Engagement</option>
+                        <option value="Cocktail Party">Cocktail Party</option>
+                        <option value="Gala">Gala</option>
+                        <option value="Date Night">Date Night</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate" class="required">Event Date</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventLocation">Event Location/Venue</label>
+                    <input type="text" id="eventLocation" name="eventLocation"
+                           placeholder="e.g., Hotel ballroom, Garden, Beach, Rooftop">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventTime">Time of Day</label>
+                        <select id="eventTime" name="eventTime">
+                            <option value="">Select time</option>
+                            <option value="morning">Morning (Before 12 PM)</option>
+                            <option value="afternoon">Afternoon (12-5 PM)</option>
+                            <option value="evening">Evening (5-9 PM)</option>
+                            <option value="night">Night (After 9 PM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dressCode">Dress Code</label>
+                        <select id="dressCode" name="dressCode">
+                            <option value="">Select dress code</option>
+                            <option value="Casual">Casual</option>
+                            <option value="Smart Casual">Smart Casual</option>
+                            <option value="Cocktail">Cocktail</option>
+                            <option value="Semi-Formal">Semi-Formal</option>
+                            <option value="Black Tie">Black Tie</option>
+                            <option value="Traditional">Traditional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Event Description</label>
+                    <textarea id="eventDescription" name="eventDescription" rows="3"
+                              placeholder="Additional details about the event..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="yourRole">Your Role at the Event</label>
+                    <input type="text" id="yourRole" name="yourRole"
+                           placeholder="e.g., Guest, Host, Bridesmaid, Groomsman">
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Style Preferences & Personal Details -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Style Preferences & Personal Details</h2>
+                <p class="step-description">Help us create your perfect look</p>
+
+                <div class="form-group">
+                    <label for="styleVision" class="required">How do you want to look/feel?</label>
+                    <textarea id="styleVision" name="styleVision" rows="3" required
+                              placeholder="e.g., Elegant and sophisticated, Bold and confident, Understated chic..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>What do you need help with?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="stylingNeeds" value="Complete Outfit"> Complete Outfit</label>
+                        <label><input type="checkbox" name="stylingNeeds" value="Existing Wardrobe"> Existing Wardrobe</label>
+                        <label><input type="checkbox" name="stylingNeeds" value="Personal Shopping"> Personal Shopping</label>
+                        <label><input type="checkbox" name="stylingNeeds" value="Accessories"> Accessories</label>
+                        <label><input type="checkbox" name="stylingNeeds" value="Hair/Makeup"> Hair/Makeup</label>
+                        <label><input type="checkbox" name="stylingNeeds" value="Footwear"> Footwear</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age Range</label>
+                        <select id="age" name="age">
+                            <option value="">Select age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56+">56+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="size">Typical Size</label>
+                        <input type="text" id="size" name="size" placeholder="e.g., S, M, L, 8, 10, 32">
+                    </div>
+                    <div class="form-group">
+                        <label for="bodyType">Body Type</label>
+                        <select id="bodyType" name="bodyType">
+                            <option value="">Select body type</option>
+                            <option value="Petite">Petite</option>
+                            <option value="Tall">Tall</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Curvy">Curvy</option>
+                            <option value="Plus Size">Plus Size</option>
+                            <option value="Average">Average</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="colorPreferences">Color Preferences</label>
+                    <input type="text" id="colorPreferences" name="colorPreferences"
+                           placeholder="Colors you love or want to avoid for this event">
+                </div>
+
+                <div class="form-group">
+                    <label for="comfortConcerns">Comfort Concerns or Restrictions</label>
+                    <textarea id="comfortConcerns" name="comfortConcerns" rows="2"
+                              placeholder="e.g., No heels, Need pockets, Cultural dress requirements..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Budget & Final Details -->
+            <div class="form-step" data-step="4">
+                <h2 class="step-title">Budget & Final Details</h2>
+                <p class="step-description">Complete your styling consultation</p>
+
+                <div class="form-group">
+                    <label for="budget" class="required">Styling Budget</label>
+                    <select id="budget" name="budget" required>
+                        <option value="">Select budget range</option>
+                        <option value="Under 50K">Under ₹50,000</option>
+                        <option value="50K-1L">₹50,000 - ₹1,00,000</option>
+                        <option value="1L- 2L">₹1,00,000 - ₹2,00,000</option>
+                        <option value="2L-5L">₹2,00,000 - ₹5,00,000</option>
+                        <option value="5L+">₹5,00,000+</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="existingPieces">Do you already have pieces you'd like to incorporate?</label>
+                    <textarea id="existingPieces" name="existingPieces" rows="2"
+                              placeholder="Describe any outfits or accessories you already own"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspiration">Inspiration Images/Links</label>
+                    <textarea id="inspiration" name="inspiration" rows="2"
+                              placeholder="Pinterest boards, Instagram posts, or celebrity looks you love"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">When do you need the styling completed?</label>
+                    <select id="timeline" name="timeline">
+                        <option value="">Select timeline</option>
+                        <option value="Urgent">Urgent</option>
+                        <option value="1 Week">1 Week</option>
+                        <option value="2 Week">2 Week</option>
+                        <option value="1 Month">1 Month</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationType">Consultation Preference</label>
+                    <select id="consultationType" name="consultationType">
+                        <option value="">Select preference</option>
+                        <option value="in-person">In-Person Consultation</option>
+                        <option value="virtual">Virtual Consultation (Video Call)</option>
+                        <option value="no-preference">No Preference</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Anything Else We Should Know?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"
+                              placeholder="Any concerns, special requests, or additional information..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- LOADING STATE -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your consultation request...</p>
+        </div>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-you" id="thankYou">
+            <h2>Thank You!</h2>
+            <p>Your occasion styling consultation has been submitted successfully.</p>
+            <p>We'll create the perfect look for your special event and get back to you within 24-48 hours.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="js/airtable-config.js"></script>
+    <script src="js/airtable-integration.js"></script>
+    <script src="js/consultation.js"></script>
+</body>
+</html>

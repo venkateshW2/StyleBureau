@@ -1,0 +1,26 @@
+{
+  "name": "style-bureau-website",
+  "version": "1.0.0",
+  "description": "Luxury personal styling and wardrobe curation website for The Style Bureau",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "build": "npx tailwindcss -i ./css/input.css -o ./css/output.css --minify",
+    "serve": "npx serve .",
+    "start": "npm run dev & npm run serve"
+  },
+  "keywords": [
+    "personal-styling",
+    "wardrobe-curation",
+    "luxury-fashion",
+    "indian-fashion",
+    "style-consultant"
+  ],
+  "author": "The Style Bureau",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {}
+}

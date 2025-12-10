@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardrobe Curation Consultation - The Style Bureau</title>
+    <meta name="description" content="Transform your wardrobe with expert curation from The Style Bureau.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/consultation.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">The Style Bureau</a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <h1>Wardrobe Curation Consultation</h1>
+            <p class="subtitle">Transform your closet with expert organization and styling</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Step 1 of 5</p>
+        </div>
+
+        <!-- CONSULTATION FORM -->
+        <form id="consultationForm">
+
+            <!-- STEP 1: Basic Information -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Basic Information</h2>
+                <p class="step-description">Let's start with your contact details</p>
+
+                <div class="form-group">
+                    <label for="name" class="required">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="required">Contact Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city" class="required">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceType" class="required">Service Type</label>
+                    <select id="serviceType" name="serviceType" required>
+                        <option value="">Select service type</option>
+                        <option value="Full Curation">Full Curation</option>
+                        <option value="Audit & Organisation">Audit & Organisation</option>
+                        <option value="Capsule Creation">Capsule Creation</option>
+                        <option value="Virtual">Virtual</option>
+                    </select>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()" style="visibility: hidden;">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Current Wardrobe Situation -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Current Wardrobe Situation</h2>
+                <p class="step-description">Help us understand your current closet</p>
+
+                <div class="form-group">
+                    <label>What are your main wardrobe challenges?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="challenges" value="Too Cluttered"> Too Cluttered</label>
+                        <label><input type="checkbox" name="challenges" value="Nothing to Wear"> Nothing to Wear</label>
+                        <label><input type="checkbox" name="challenges" value="Outdated Pieces"> Outdated Pieces</label>
+                        <label><input type="checkbox" name="challenges" value="Disorganised"> Disorganised</label>
+                        <label><input type="checkbox" name="challenges" value="Style Confusion"> Style Confusion</label>
+                        <label><input type="checkbox" name="challenges" value="Mixing /Matching"> Mixing /Matching</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="wardrobeSize">Approximate size of your wardrobe</label>
+                    <select id="wardrobeSize" name="wardrobeSize">
+                        <option value="">Select wardrobe size</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                        <option value="Very Large">Very Large</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastDeclutter">When did you last declutter?</label>
+                    <select id="lastDeclutter" name="lastDeclutter">
+                        <option value="">Select timeframe</option>
+                        <option value="Recent ">Recent</option>
+                        <option value="1 year Ago">1 year Ago</option>
+                        <option value="2-3 years ">2-3 years </option>
+                        <option value="Never">Never</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentState">Describe your current wardrobe state</label>
+                    <textarea id="currentState" name="currentState" rows="4"
+                              placeholder="Tell us about your closet, what's working, what's not..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Goals & Lifestyle -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Goals & Lifestyle</h2>
+                <p class="step-description">What do you want to achieve?</p>
+
+                <div class="form-group">
+                    <label>What are your wardrobe curation goals?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="goals" value="Minimize"> Minimize</label>
+                        <label><input type="checkbox" name="goals" value="Organise"> Organise</label>
+                        <label><input type="checkbox" name="goals" value="Define Style"> Define Style</label>
+                        <label><input type="checkbox" name="goals" value="Versatile Pieces"> Versatile Pieces</label>
+                        <label><input type="checkbox" name="goals" value="Capsule"> Capsule</label>
+                        <label><input type="checkbox" name="goals" value="Gap Analysis"> Gap Analysis</label>
+                        <label><input type="checkbox" name="goals" value="Sustainable"> Sustainable</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lifestyle" class="required">Describe your lifestyle and typical activities</label>
+                    <textarea id="lifestyle" name="lifestyle" rows="4" required
+                              placeholder="e.g., Work from home, Corporate office, Active social life..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Percentage breakdown (should total 100%)</label>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workPercent">Work/Professional (%)</label>
+                            <input type="number" id="workPercent" name="workPercent" min="0" max="100" placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label for="casualPercent">Casual/Everyday (%)</label>
+                            <input type="number" id="casualPercent" name="casualPercent" min="0" max="100" placeholder="0-100">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activePercent">Active/Workout (%)</label>
+                            <input type="number" id="activePercent" name="activePercent" min="0" max="100" placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label for="formalPercent">Formal/Events (%)</label>
+                            <input type="number" id="formalPercent" name="formalPercent" min="0" max="100" placeholder="0-100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="styleGoals">How would you like to dress/be perceived?</label>
+                    <textarea id="styleGoals" name="styleGoals" rows="3"
+                              placeholder="e.g., Polished and professional, Effortlessly chic..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Personal Details & Preferences -->
+            <div class="form-step" data-step="4">
+                <h2 class="step-title">Personal Details & Preferences</h2>
+                <p class="step-description">Help us tailor the curation to you</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age Range</label>
+                        <select id="age" name="age">
+                            <option value="">Select age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56+">56+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="size">Current Size</label>
+                        <input type="text" id="size" name="size" placeholder="e.g., S, M, L, 8, 10">
+                    </div>
+                    <div class="form-group">
+                        <label for="bodyType">Body Type</label>
+                        <select id="bodyType" name="bodyType">
+                            <option value="">Select body type</option>
+                            <option value="Petite">Petite</option>
+                            <option value="Tall">Tall</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Curvy">Curvy</option>
+                            <option value="Plus Size">Plus Size</option>
+                            <option value="Average">Average</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="colorPreferences">Color Preferences</label>
+                    <input type="text" id="colorPreferences" name="colorPreferences"
+                           placeholder="Favorite colors or colors to avoid">
+                </div>
+
+                <div class="form-group">
+                    <label for="favoriteItems">Favorite items you own and why</label>
+                    <textarea id="favoriteItems" name="favoriteItems" rows="3"
+                              placeholder="Tell us about pieces you love..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="unusedItems">Items you never wear and why</label>
+                    <textarea id="unusedItems" name="unusedItems" rows="3"
+                              placeholder="What sits unworn in your closet?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspiration">Style Inspiration</label>
+                    <textarea id="inspiration" name="inspiration" rows="2"
+                              placeholder="Pinterest boards, Instagram accounts, style icons..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Budget & Additional Information -->
+            <div class="form-step" data-step="5">
+                <h2 class="step-title">Budget & Additional Information</h2>
+                <p class="step-description">Final details for your wardrobe curation</p>
+
+                <div class="form-group">
+                    <label for="shoppingBudget">Budget for new pieces (if needed)</label>
+                    <select id="shoppingBudget" name="shoppingBudget">
+                        <option value="">Select budget</option>
+                        <option value="Not Shopping">Not Shopping</option>
+                        <option value="Under 20K">Under ₹20,000</option>
+                        <option value="20K-50K">₹20,000 - ₹50,000</option>
+                        <option value="50K-100K">₹50,000 - ₹1,00,000</option>
+                        <option value="100K-200K">₹1,00,000 - ₹2,00,000</option>
+                        <option value="200K+ ">₹2,00,000+</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemsToKeep">Specific items you definitely want to keep?</label>
+                    <textarea id="itemsToKeep" name="itemsToKeep" rows="2"
+                              placeholder="Sentimental pieces, investment items..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>What to do with unwanted items?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="donation" value="donate"> Donate to charity</label>
+                        <label><input type="checkbox" name="donation" value="sell"> Sell (consignment/online)</label>
+                        <label><input type="checkbox" name="donation" value="gift"> Gift to friends/family</label>
+                        <label><input type="checkbox" name="donation" value="recycle"> Recycle/upcycle</label>
+                        <label><input type="checkbox" name="donation" value="help-needed"> Need help deciding</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">When would you like to complete this?</label>
+                    <select id="timeline" name="timeline">
+                        <option value="">Select timeline</option>
+                        <option value="Urgent">Urgent</option>
+                        <option value="1 Week">1 Week</option>
+                        <option value="2 Week">2 Week</option>
+                        <option value="1 Month">1 Month</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Anything Else We Should Know?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4"
+                              placeholder="Any concerns, special requests, or additional information..."></textarea>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- LOADING STATE -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your consultation request...</p>
+        </div>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-you" id="thankYou">
+            <h2>Thank You!</h2>
+            <p>Your wardrobe curation consultation has been submitted successfully.</p>
+            <p>We'll review your needs and create a custom plan for transforming your closet. Expect to hear from us within 24-48 hours.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="js/airtable-config.js"></script>
+    <script src="js/airtable-integration.js"></script>
+    <script src="js/consultation.js"></script>
+</body>
+</html>
